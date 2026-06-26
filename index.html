@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DAGGER'S WORLD — NFT gallery featuring original art by Jarell Thompson. Mint and trade on Polygon." />
+  <meta name="theme-color" content="#07070f" />
+
+  <!-- Open Graph -->
+  <meta property="og:title"       content="DAGGER'S WORLD | NFT Gallery" />
+  <meta property="og:description" content="Original ink art, comics, and illustrations — minted as NFTs on Polygon." />
+  <meta property="og:type"        content="website" />
+
+  <title>DAGGER'S WORLD | NFT Gallery</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Ethers.js — wallet connection and contract calls -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js" defer></script>
+</head>
+
+<body>
+
+  <!-- ── Skip Link (keyboard / screen-reader users) ── -->
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  <!-- ── Header ─────────────────────────────────────── -->
+  <header class="header" role="banner">
+    <div class="container">
+      <div class="header-inner">
+
+        <a href="#" class="logo" aria-label="DAGGER'S WORLD — return to top">
+          <span class="logo-icon" aria-hidden="true">◈</span>
+          <span class="logo-text">DAGGER'S WORLD</span>
+        </a>
+
+        <nav class="nav" role="navigation" aria-label="Main navigation">
+          <a href="#gallery"      class="nav-link">Gallery</a>
+          <a href="#mint"         class="nav-link">Mint NFT</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#setup"        class="nav-link">Setup</a>
+        </nav>
+
+        <button
+          class="btn btn-wallet"
+          id="connectWalletBtn"
+          type="button"
+          aria-label="Connect your MetaMask wallet"
+        >
+          <span class="btn-icon" aria-hidden="true">◉</span>
+          <span class="btn-text">Connect Wallet</span>
+        </button>
+
+        <button
+          class="mobile-menu-btn"
+          id="mobileMenuBtn"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+          <span aria-hidden="true"></span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────── -->
+  <main id="main">
+
+    <!-- ── Hero ──────────────────────────────────────── -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content">
+
+          <div class="hero-badge" role="img" aria-label="Verified collection on Polygon Network">
+            <span aria-hidden="true">◆</span>
+            Verified Collection &nbsp;·&nbsp; Polygon Network
+          </div>
+
+          <h1 id="hero-title" class="hero-title">
+            <span class="hero-title-main">DAGGER'S</span>
+            <span class="hero-title-accent">WORLD</span>
+          </h1>
+
+          <p class="hero-description">
+            Original ink art, comics, and illustrations by Jarell Thompson —
+            each piece minted as a unique NFT on Polygon. Permanently on-chain,
+            tradeable on OpenSea, owned by you.
+          </p>
+
+          <div class="hero-stats" role="list" aria-label="Collection statistics">
+            <div class="stat" role="listitem">
+              <span class="stat-number">16</span>
+              <span class="stat-label">Original Works</span>
+            </div>
+            <div class="stat" role="listitem">
+              <span class="stat-number">1/1</span>
+              <span class="stat-label">Each Unique</span>
+            </div>
+            <div class="stat" role="listitem">
+              <span class="stat-number">~$0.05</span>
+              <span class="stat-label">Mint Fee</span>
+            </div>
+            <div class="stat" role="listitem">
+              <span class="stat-number">Polygon</span>
+              <span class="stat-label">Blockchain</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#gallery" class="btn btn-primary" aria-label="Browse the full NFT gallery">
+              <span aria-hidden="true">◈</span> View Gallery
+            </a>
+            <a href="#mint" class="btn btn-secondary" aria-label="Mint a new NFT">
+              <span aria-hidden="true">⊕</span> Mint Your Art
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Wallet Status Banner ───────────────────────── -->
+    <div
+      class="wallet-status"
+      id="walletStatus"
+      role="status"
+      aria-live="polite"
+      aria-label="Wallet connection status"
+      hidden
+    >
+      <div class="container">
+        <div class="wallet-status-inner">
+          <span class="wallet-status-icon" aria-hidden="true">◉</span>
+          <span id="walletStatusText"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Gallery ────────────────────────────────────── -->
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+
+        <header class="section-header">
+          <h2 class="section-title" id="gallery-title">The Collection</h2>
+          <p class="section-subtitle">
+            16 original artworks — each one unique, permanently stored on IPFS, and tradeable on OpenSea
+          </p>
+        </header>
+
+        <!-- Filter controls -->
+        <div
+          class="filter-bar"
+          role="group"
+          aria-label="Filter artworks by availability status"
+        >
+          <button class="filter-btn active" data-filter="all"       type="button" aria-pressed="true">
+            All <span class="filter-count">(16)</span>
+          </button>
+          <button class="filter-btn"        data-filter="available" type="button" aria-pressed="false">
+            <span class="status-dot status-available" aria-hidden="true"></span>
+            Available
+          </button>
+          <button class="filter-btn"        data-filter="minted"    type="button" aria-pressed="false">
+            <span class="status-dot status-minted" aria-hidden="true"></span>
+            Minted
+          </button>
+        </div>
+
+        <!-- Cards injected by app.js -->
+        <div
+          class="gallery-grid"
+          id="galleryGrid"
+          role="list"
+          aria-label="NFT artworks — press Enter or Space on any card to view details"
+        ></div>
+
+      </div>
+    </section>
+
+    <!-- ── Mint ───────────────────────────────────────── -->
+    <section class="section section-dark" id="mint" aria-labelledby="mint-title">
+      <div class="container">
+
+        <header class="section-header">
+          <h2 class="section-title" id="mint-title">Mint Your Art</h2>
+          <p class="section-subtitle">
+            Upload your artwork — it gets stored on IPFS and minted as an NFT in under a minute
+          </p>
+        </header>
+
+        <div class="mint-layout">
+
+          <!-- ── Form ─── -->
+          <div class="mint-form-wrap">
+            <form
+              class="mint-form"
+              id="mintForm"
+              novalidate
+              aria-label="NFT minting form"
+            >
+
+              <!-- Step 1: Upload -->
+              <div class="form-section">
+                <h3 class="form-section-title">
+                  <span class="step-badge" aria-label="Step 1 of 3">1</span>
+                  Upload Artwork
+                </h3>
+
+                <div
+                  class="upload-zone"
+                  id="uploadZone"
+                  role="button"
+                  tabindex="0"
+                  aria-label="Upload your artwork. Click here or drag and drop an image file."
+                  aria-describedby="uploadHelp"
+                >
+                  <div class="upload-zone-inner" id="uploadZoneInner">
+                    <div class="upload-icon" aria-hidden="true">⊕</div>
+                    <p class="upload-text">Drop your artwork here</p>
+                    <p class="upload-subtext">or click to browse files</p>
+                    <p class="upload-formats" id="uploadHelp">
+                      JPG · PNG · GIF · MP4 &nbsp;·&nbsp; Max 100MB
+                    </p>
+                  </div>
+
+                  <div class="upload-preview" id="uploadPreview" hidden>
+                    <img id="previewImage" src="" alt="" />
+                    <button
+                      type="button"
+                      class="remove-preview"
+                      id="removePreview"
+                      aria-label="Remove the uploaded artwork and start over"
+                    >
+                      ✕ Remove
+                    </button>
+                  </div>
+
+                  <input
+                    type="file"
+                    id="artworkFile"
+                    name="artworkFile"
+                    accept="image/*,video/mp4"
+                    class="file-input"
+                    aria-label="Select artwork file from your computer"
+                    tabindex="-1"
+                  />
+                </div>
+              </div>
+
+              <!-- Step 2: Details -->
+              <div class="form-section">
+                <h3 class="form-section-title">
+                  <span class="step-badge" aria-label="Step 2 of 3">2</span>
+                  NFT Details
+                </h3>
+
+                <div class="form-group">
+                  <label for="nftTitle" class="form-label">
+                    Title
+                    <span class="required" aria-label="required field">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="nftTitle"
+                    name="nftTitle"
+                    class="form-input"
+                    placeholder="e.g. The Gathering #001"
+                    required
+                    aria-required="true"
+                    aria-describedby="nftTitleHelp"
+                    maxlength="100"
+                    autocomplete="off"
+                  />
+                  <span class="form-help" id="nftTitleHelp">
+                    Give your NFT a unique, memorable name (max 100 characters)
+                  </span>
+                </div>
+
+                <div class="form-group">
+                  <label for="nftDescription" class="form-label">Description</label>
+                  <textarea
+                    id="nftDescription"
+                    name="nftDescription"
+                    class="form-input form-textarea"
+                    placeholder="Tell the story behind this piece…"
+                    aria-describedby="nftDescHelp"
+                    rows="4"
+                    maxlength="500"
+                  ></textarea>
+                  <span class="form-help" id="nftDescHelp">
+                    <span id="descCharCount" aria-live="polite" aria-label="Characters used">0</span>/500 characters
+                  </span>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="nftPrice" class="form-label">List Price (MATIC)</label>
+                    <input
+                      type="number"
+                      id="nftPrice"
+                      name="nftPrice"
+                      class="form-input"
+                      placeholder="e.g. 2.5"
+                      min="0"
+                      step="0.1"
+                      aria-describedby="nftPriceHelp"
+                    />
+                    <span class="form-help" id="nftPriceHelp">
+                      Leave empty to mint without listing for sale
+                    </span>
+                  </div>
+                  <div class="form-group">
+                    <label for="nftRoyalty" class="form-label">Royalty %</label>
+                    <input
+                      type="number"
+                      id="nftRoyalty"
+                      name="nftRoyalty"
+                      class="form-input"
+                      placeholder="10"
+                      min="0"
+                      max="15"
+                      value="10"
+                      aria-describedby="nftRoyaltyHelp"
+                    />
+                    <span class="form-help" id="nftRoyaltyHelp">
+                      You earn this % on every future resale (max 15%)
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Step 3: Mint -->
+              <div class="form-section">
+                <h3 class="form-section-title">
+                  <span class="step-badge" aria-label="Step 3 of 3">3</span>
+                  Mint &amp; Publish
+                </h3>
+
+                <div class="mint-cost-info" role="region" aria-label="Cost breakdown for minting">
+                  <div class="cost-row">
+                    <span class="cost-label">IPFS Image Storage</span>
+                    <span class="cost-value cost-free">FREE</span>
+                  </div>
+                  <div class="cost-row">
+                    <span class="cost-label">IPFS Metadata Storage</span>
+                    <span class="cost-value cost-free">FREE</span>
+                  </div>
+                  <div class="cost-row">
+                    <span class="cost-label">Polygon Network Gas</span>
+                    <span class="cost-value">~$0.01 – $0.05</span>
+                  </div>
+                  <div class="cost-row cost-total">
+                    <span class="cost-label">Total Cost Per NFT</span>
+                    <span class="cost-value">Under $0.05</span>
+                  </div>
+                </div>
+
+                <!-- Mint progress message -->
+                <div
+                  class="mint-status"
+                  id="mintStatus"
+                  role="status"
+                  aria-live="polite"
+                  hidden
+                >
+                  <div class="mint-status-inner">
+                    <div class="mint-spinner" id="mintSpinner" aria-hidden="true"></div>
+                    <span class="mint-status-text" id="mintStatusText"></span>
+                  </div>
+                </div>
+
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-full btn-large"
+                  id="mintBtn"
+                  aria-describedby="mintBtnHelp"
+                >
+                  <span class="btn-icon" aria-hidden="true">◈</span>
+                  <span class="btn-text">Mint NFT</span>
+                </button>
+                <p class="form-help" id="mintBtnHelp" style="text-align:center;margin-top:0.5rem">
+                  You'll need MetaMask connected with a small amount of MATIC for gas
+                </p>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- ── Preview Panel ─── -->
+          <aside class="mint-preview-panel" aria-label="Live preview of your NFT card">
+            <p class="preview-panel-title" aria-hidden="true">Live Preview</p>
+
+            <article
+              class="nft-card preview-card"
+              aria-live="polite"
+              aria-label="Your NFT card preview updates as you fill in the form"
+            >
+              <div class="nft-card-image-wrap">
+                <div class="nft-card-placeholder" id="previewPlaceholder">
+                  <span>Your artwork will appear here</span>
+                </div>
+                <img
+                  id="previewCardImage"
+                  src=""
+                  alt=""
+                  class="nft-card-image"
+                  hidden
+                />
+              </div>
+              <div class="nft-card-body">
+                <span class="nft-card-collection">DAGGER'S WORLD</span>
+                <h4 class="nft-card-title" id="previewTitle">Untitled NFT</h4>
+                <div class="nft-card-footer">
+                  <div class="nft-card-price">
+                    <span class="price-label">Price</span>
+                    <span class="price-value" id="previewPrice">— MATIC</span>
+                  </div>
+                  <div class="nft-card-status status-available" role="img" aria-label="Status: Available">
+                    <span class="status-icon" aria-hidden="true">◆</span>
+                    <span class="status-text">Available</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <p style="font-size:0.75rem;color:var(--grey);margin-top:0.75rem;line-height:1.5">
+              This preview updates live as you type. The final card will look exactly like this in the gallery.
+            </p>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── How It Works ───────────────────────────────── -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+
+        <header class="section-header">
+          <h2 class="section-title" id="how-title">How It Works</h2>
+          <p class="section-subtitle">Three steps — from artwork to on-chain NFT</p>
+        </header>
+
+        <ol class="steps-grid" role="list" aria-label="Minting steps">
+          <li class="step-card" role="listitem">
+            <div class="step-number" aria-hidden="true">01</div>
+            <div class="step-icon" aria-hidden="true">◉</div>
+            <h3 class="step-title">Connect Wallet</h3>
+            <p class="step-desc">
+              Install MetaMask (free browser extension), switch to the Polygon network,
+              and load it with a tiny amount of MATIC (~$0.10) for gas fees.
+              That's enough for several mints.
+            </p>
+          </li>
+          <li class="step-card" role="listitem">
+            <div class="step-number" aria-hidden="true">02</div>
+            <div class="step-icon" aria-hidden="true">⊕</div>
+            <h3 class="step-title">Upload Artwork</h3>
+            <p class="step-desc">
+              Drag and drop your image here. It gets uploaded to IPFS —
+              decentralised, permanent, censorship-resistant storage
+              that lives forever regardless of this website.
+            </p>
+          </li>
+          <li class="step-card" role="listitem">
+            <div class="step-number" aria-hidden="true">03</div>
+            <div class="step-icon" aria-hidden="true">◈</div>
+            <h3 class="step-title">Mint &amp; Sell</h3>
+            <p class="step-desc">
+              Confirm one transaction in MetaMask (~$0.01–0.05 fee).
+              Your NFT is live on Polygon, visible on OpenSea,
+              and tradeable worldwide — in about 30 seconds.
+            </p>
+          </li>
+        </ol>
+
+      </div>
+    </section>
+
+    <!-- ── Setup Guide ────────────────────────────────── -->
+    <section class="section section-dark" id="setup" aria-labelledby="setup-title">
+      <div class="container">
+        <div class="setup-box">
+
+          <h2 class="section-title" id="setup-title" style="text-align:left">
+            First-Time Setup Guide
+          </h2>
+          <p class="section-subtitle" style="text-align:left;max-width:none">
+            Complete these steps once before minting. Takes about 10 minutes total.
+          </p>
+
+          <div class="setup-steps">
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Step 1">1</span>
+                Install MetaMask
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  Download the free MetaMask extension from <strong>metamask.io</strong> for Chrome, Firefox, or Brave.
+                  Create a new wallet and write your 12-word seed phrase on paper — keep it offline and safe.
+                  Never share it with anyone.
+                </p>
+              </div>
+            </details>
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Step 2">2</span>
+                Add Polygon Network to MetaMask
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  Visit <strong>chainlist.org</strong>, search "Polygon", and click
+                  <strong>Add to MetaMask</strong> next to Polygon Mainnet (Chain ID 137).
+                  Or this site will prompt you to add it automatically when you connect.
+                </p>
+              </div>
+            </details>
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Step 3">3</span>
+                Get MATIC for Gas Fees
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  Buy $1–2 worth of MATIC from any exchange (Binance, Coinbase, Kraken).
+                  Send it to your MetaMask wallet address on Polygon Mainnet.
+                  $1 of MATIC covers 20–100 mints at current gas prices.
+                </p>
+              </div>
+            </details>
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Step 4">4</span>
+                Get a Free Pinata IPFS Account
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  Sign up free at <strong>pinata.cloud</strong>.
+                  Go to <strong>API Keys → New Key → Admin → Generate</strong>.
+                  Copy the <strong>JWT</strong> token and paste it into <code>js/config.js</code>
+                  as the value of <code>PINATA_JWT</code>.
+                  Free tier covers 500 files / 1GB — plenty to start.
+                </p>
+              </div>
+            </details>
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Step 5">5</span>
+                Deploy Your NFT Smart Contract (Admin Only)
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  Go to <strong>thirdweb.com/dashboard</strong> → <strong>Deploy</strong>
+                  → <strong>NFT Collection</strong> → select <strong>Polygon</strong>.
+                  Name it "DAGGER'S WORLD", symbol "DW".
+                  Confirm the one-time deploy transaction in MetaMask (~$0.50 in MATIC).
+                  Copy the contract address and paste it into <code>js/config.js</code>
+                  as <code>CONTRACT_ADDRESS</code>.
+                  You only do this once.
+                </p>
+              </div>
+            </details>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── Artwork Detail Modal ────────────────────────── -->
+  <div
+    class="modal-overlay"
+    id="modalOverlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+    aria-describedby="modalDesc"
+    hidden
+  >
+    <div class="modal">
+      <button
+        class="modal-close"
+        id="modalClose"
+        type="button"
+        aria-label="Close artwork detail view"
+      >
+        ✕ Close
+      </button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ── Toast Notifications ────────────────────────── -->
+  <div
+    class="toast-container"
+    id="toastContainer"
+    aria-live="assertive"
+    aria-atomic="true"
+    role="region"
+    aria-label="Notifications"
+  ></div>
+
+  <!-- ── Footer ─────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <span class="logo-icon" aria-hidden="true">◈</span>
+          <span class="logo-text">DAGGER'S WORLD</span>
+        </div>
+
+        <p class="footer-desc">
+          Original art by Jarell Thompson — permanently on-chain.
+          Polygon &nbsp;·&nbsp; IPFS &nbsp;·&nbsp; OpenSea
+        </p>
+
+        <nav class="footer-links" aria-label="External links">
+          <a
+            href="https://opensea.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            aria-label="View collection on OpenSea (opens in a new tab)"
+          >OpenSea</a>
+          <a
+            href="https://polygonscan.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            aria-label="Polygon blockchain explorer (opens in a new tab)"
+          >PolygonScan</a>
+          <a
+            href="https://pinata.cloud"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            aria-label="Pinata IPFS storage (opens in a new tab)"
+          >IPFS / Pinata</a>
+          <a
+            href="https://thirdweb.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+            aria-label="Thirdweb smart contract platform (opens in a new tab)"
+          >Thirdweb</a>
+        </nav>
+
+        <p class="footer-copy">
+          &copy; 2026 DAGGER'S WORLD &nbsp;·&nbsp; Art by Jarell Thompson
+        </p>
+
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
