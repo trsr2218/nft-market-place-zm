@@ -1075,6 +1075,162 @@ details[open] .setup-check { transform: rotate(90deg); }
   .modal-info { padding: 1.5rem; }
 }
 
+/* ── Artist Power / Learn Section ───────────────────────── */
+.learn-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  margin-bottom: 0.75rem;
+}
+
+.learn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.learn-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  transition: border-color var(--transition), transform var(--transition);
+}
+.learn-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-3px);
+}
+.learn-card-highlight {
+  border-color: rgba(255,159,67,0.25);
+  background: linear-gradient(135deg, var(--card) 80%, rgba(255,159,67,0.05) 100%);
+}
+
+.learn-card-icon {
+  font-size: 1.6rem;
+  color: var(--orange);
+  margin-bottom: 0.75rem;
+}
+
+.learn-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.learn-card-body {
+  font-size: 0.875rem;
+  color: var(--grey);
+  line-height: 1.75;
+}
+
+/* ── Earn Strip ──────────────────────────────────────────── */
+.earn-strip {
+  background: linear-gradient(135deg, rgba(77,143,255,0.07) 0%, rgba(255,159,67,0.05) 100%);
+  border: 1px solid var(--border-hover);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem 2rem;
+  text-align: center;
+}
+
+.earn-strip-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  margin-bottom: 1.25rem;
+}
+
+.earn-strip-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.earn-step {
+  padding: 0.4rem 0.9rem;
+  background: var(--card);
+  border: 1px solid var(--border-hover);
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--grey);
+}
+
+.earn-highlight {
+  background: rgba(77,143,255,0.12);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.earn-arrow {
+  color: var(--grey-dim);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.earn-strip-sub {
+  font-size: 0.875rem;
+  color: var(--grey);
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+.earn-strip-sub strong { color: var(--orange); }
+
+/* ── Gallery Callout ─────────────────────────────────────── */
+.gallery-callout {
+  background: rgba(77,143,255,0.05);
+  border: 1px solid rgba(77,143,255,0.15);
+  border-radius: var(--radius);
+  padding: 0.85rem 1.25rem;
+  margin-bottom: 1.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--grey);
+  line-height: 1.6;
+}
+.gallery-callout-icon { color: var(--blue); flex-shrink: 0; font-size: 1rem; margin-top: 0.1rem; }
+.gallery-callout strong { color: var(--white); }
+
+/* ── Mint Tip Box ────────────────────────────────────────── */
+.mint-tip {
+  background: rgba(255,159,67,0.05);
+  border: 1px solid rgba(255,159,67,0.18);
+  border-radius: var(--radius-sm);
+  padding: 0.6rem 0.85rem;
+  margin-top: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--grey);
+  line-height: 1.6;
+}
+.mint-tip strong { color: var(--orange); }
+
+/* ── Step card accent (4th step) ─────────────────────────── */
+.step-card-accent {
+  border-color: rgba(77,143,255,0.2);
+  background: linear-gradient(135deg, var(--card) 70%, rgba(77,143,255,0.05) 100%);
+}
+.step-card-accent .step-icon { color: var(--blue); }
+
+/* ── Responsive: Learn grid ──────────────────────────────── */
+@media (max-width: 640px) {
+  .earn-strip { padding: 1.25rem; }
+  .earn-strip-flow { gap: 0.35rem; }
+  .earn-step { font-size: 0.75rem; padding: 0.35rem 0.7rem; }
+}
+
 /* ── High Contrast Media Query ───────────────────────────── */
 @media (prefers-contrast: high) {
   :root {

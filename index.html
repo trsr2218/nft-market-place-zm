@@ -42,6 +42,7 @@
         <nav class="nav" role="navigation" aria-label="Main navigation">
           <a href="#gallery"      class="nav-link">Gallery</a>
           <a href="#mint"         class="nav-link">Mint NFT</a>
+          <a href="#learn"        class="nav-link">Learn</a>
           <a href="#how-it-works" class="nav-link">How It Works</a>
           <a href="#setup"        class="nav-link">Setup</a>
         </nav>
@@ -150,6 +151,84 @@
       </div>
     </div>
 
+    <!-- ── Artist Power / Learn ─────────────────────── -->
+    <section class="section section-dark" id="learn" aria-labelledby="learn-title">
+      <div class="container">
+
+        <header class="section-header">
+          <div class="learn-eyebrow" aria-hidden="true">New to NFTs?</div>
+          <h2 class="section-title" id="learn-title">Your Art Can Earn You Money</h2>
+          <p class="section-subtitle">
+            Here's what NFTs actually mean for you as an artist — no tech jargon, just the stuff that matters.
+          </p>
+        </header>
+
+        <div class="learn-grid" role="list">
+
+          <div class="learn-card" role="listitem">
+            <div class="learn-card-icon" aria-hidden="true">◈</div>
+            <h3 class="learn-card-title">Think of it like a signed original print</h3>
+            <p class="learn-card-body">
+              When you mint an NFT, the blockchain creates a permanent public record:
+              "this piece belongs to [buyer's name]." It can't be faked, copied, or taken away.
+              It's a certificate of authenticity — for the internet age.
+            </p>
+          </div>
+
+          <div class="learn-card" role="listitem">
+            <div class="learn-card-icon" aria-hidden="true">◉</div>
+            <h3 class="learn-card-title">Money goes straight to your wallet</h3>
+            <p class="learn-card-body">
+              No gallery taking 40%. No agent. No waiting 6 months to get paid.
+              When someone buys your NFT, the payment lands in your crypto wallet
+              in seconds. You set the price. You keep it.
+            </p>
+          </div>
+
+          <div class="learn-card learn-card-highlight" role="listitem">
+            <div class="learn-card-icon" aria-hidden="true">⊕</div>
+            <h3 class="learn-card-title">You earn forever — not just once</h3>
+            <p class="learn-card-body">
+              Set a 10% royalty when you mint. Now every time your art gets resold — even
+              years from now, to people you've never met — you automatically get 10% of that
+              sale. Your old work keeps paying you while you focus on new pieces.
+            </p>
+          </div>
+
+          <div class="learn-card" role="listitem">
+            <div class="learn-card-icon" aria-hidden="true">◆</div>
+            <h3 class="learn-card-title">Selling the NFT doesn't mean losing your art</h3>
+            <p class="learn-card-body">
+              You're selling a digital certificate of ownership — not your physical
+              painting or drawing. The buyer gets the verified original on the blockchain.
+              You still have your work, your portfolio, your wall.
+            </p>
+          </div>
+
+        </div>
+
+        <!-- Earnings example -->
+        <div class="earn-strip" role="region" aria-label="Example of how earnings work">
+          <p class="earn-strip-label">Real Example — How the Money Flows</p>
+          <div class="earn-strip-flow" aria-hidden="true">
+            <span class="earn-step">Upload your painting</span>
+            <span class="earn-arrow">→</span>
+            <span class="earn-step">Set price: 10 MATIC (~$8)</span>
+            <span class="earn-arrow">→</span>
+            <span class="earn-step">Collector buys it</span>
+            <span class="earn-arrow">→</span>
+            <span class="earn-step earn-highlight">$8 in your wallet instantly</span>
+          </div>
+          <p class="earn-strip-sub">
+            Then that collector sells it to someone else for 50 MATIC.
+            <strong>You automatically earn 5 MATIC more</strong> — no invoice, no chasing, no middleman.
+            Your 10% royalty just kicked in.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ── Gallery ────────────────────────────────────── -->
     <section class="section" id="gallery" aria-labelledby="gallery-title">
       <div class="container">
@@ -160,6 +239,15 @@
             16 original artworks — each one unique, permanently stored on IPFS, and tradeable on OpenSea
           </p>
         </header>
+
+        <!-- 1/1 callout -->
+        <div class="gallery-callout" role="note">
+          <span class="gallery-callout-icon" aria-hidden="true">◆</span>
+          <span>
+            <strong>Every piece here is 1 of 1.</strong>
+            Only one person in the entire world can own the verified original — that scarcity is exactly what makes it worth collecting.
+          </span>
+        </div>
 
         <!-- Filter controls -->
         <div
@@ -322,6 +410,10 @@
                     <span class="form-help" id="nftPriceHelp">
                       Leave empty to mint without listing for sale
                     </span>
+                    <div class="mint-tip" role="note">
+                      <strong>What price?</strong> 1 MATIC ≈ $0.50–$1 USD (price shifts with the market).
+                      Most artists start at 5–20 MATIC for original work. You can change it anytime.
+                    </div>
                   </div>
                   <div class="form-group">
                     <label for="nftRoyalty" class="form-label">Royalty %</label>
@@ -339,6 +431,10 @@
                     <span class="form-help" id="nftRoyaltyHelp">
                       You earn this % on every future resale (max 15%)
                     </span>
+                    <div class="mint-tip" role="note">
+                      <strong>This is passive income.</strong> Set 10% and if your art resells for 100 MATIC
+                      next year, you get 10 MATIC — automatically, no effort required.
+                    </div>
                   </div>
                 </div>
               </div>
@@ -452,7 +548,7 @@
 
         <header class="section-header">
           <h2 class="section-title" id="how-title">How It Works</h2>
-          <p class="section-subtitle">Three steps — from artwork to on-chain NFT</p>
+          <p class="section-subtitle">Upload your art, set your price, get paid. Here's the full picture.</p>
         </header>
 
         <ol class="steps-grid" role="list" aria-label="Minting steps">
@@ -486,8 +582,105 @@
               and tradeable worldwide — in about 30 seconds.
             </p>
           </li>
+          <li class="step-card step-card-accent" role="listitem">
+            <div class="step-number" aria-hidden="true">04</div>
+            <div class="step-icon" aria-hidden="true">◉</div>
+            <h3 class="step-title">Collect Your Money</h3>
+            <p class="step-desc">
+              When someone buys your NFT, the payment goes straight to your wallet — no middleman,
+              no platform cut, no waiting period. And every time it resells later,
+              your royalty arrives automatically. Your art works for you.
+            </p>
+          </li>
         </ol>
 
+      </div>
+    </section>
+
+    <!-- ── Money FAQ ─────────────────────────────────── -->
+    <section class="section section-dark" id="money" aria-labelledby="money-title">
+      <div class="container">
+        <div class="setup-box">
+
+          <h2 class="section-title" id="money-title" style="text-align:left">
+            Your Money Questions, Answered
+          </h2>
+          <p class="section-subtitle" style="text-align:left;max-width:none">
+            No tech jargon. Just the stuff that actually matters to you as the artist.
+          </p>
+
+          <div class="setup-steps">
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Question 1">?</span>
+                How much can I actually make?
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  That's entirely up to you — you set the price. Most artists start between
+                  <strong>5–20 MATIC per piece</strong> (roughly $4–$16 at current rates).
+                  Some sell for hundreds. On top of your first sale, your 10% royalty means
+                  every future resale earns you more automatically. One good piece can keep
+                  paying you for years.
+                </p>
+              </div>
+            </details>
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Question 2">?</span>
+                What is MATIC and how do I turn it into real money?
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  MATIC is the currency that powers the Polygon blockchain — like digital dollars.
+                  When you earn MATIC, you send it to an exchange like
+                  <strong>Binance, Coinbase, or Kraken</strong> and swap it for your local currency
+                  (USD, ZMW, GBP — whatever you need). The whole process takes a few minutes.
+                  The exchange rate changes daily, just like any currency.
+                </p>
+              </div>
+            </details>
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Question 3">?</span>
+                When do I actually receive the money from a sale?
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  <strong>Instantly.</strong> The moment someone's purchase confirms on the
+                  blockchain (usually under 2 minutes), the MATIC appears in your MetaMask wallet.
+                  No invoice, no approval process, no waiting 30 days. The buyer clicks buy,
+                  the money is yours.
+                </p>
+              </div>
+            </details>
+
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Question 4">?</span>
+                Do I need to understand blockchain or crypto to do this?
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  Not really. You need three things:
+                  <strong>(1)</strong> a MetaMask wallet — free, takes 5 minutes to set up,
+                  <strong>(2)</strong> about $1 worth of MATIC for transaction fees,
+                  <strong>(3)</strong> your artwork as an image file.
+                  That's it. This app handles everything technical behind the scenes —
+                  IPFS storage, smart contracts, blockchain records. You just upload and set your price.
+                </p>
+              </div>
+            </details>
+
+          </div>
+        </div>
       </div>
     </section>
 
