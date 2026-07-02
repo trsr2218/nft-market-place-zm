@@ -414,6 +414,10 @@ function bindUploadZone() {
     preview.setAttribute('hidden', '');
     updateCardPreview();
   }
+
+  /* Entry point for other tools (e.g. the Draw Live canvas) to hand a File
+     straight to the mint form as if it were dropped into the upload zone. */
+  window.loadArtworkIntoMintForm = handleFileSelect;
 }
 
 /* ── Live Preview Panel ──────────────────────────────────── */

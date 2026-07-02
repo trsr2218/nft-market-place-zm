@@ -16,6 +16,13 @@
    3. MATIC for gas
       → Each mint costs ~$0.01–$0.05 in MATIC
       → Buy from Binance, Coinbase, or Kraken and send to your MetaMask
+
+   4. LIVE DRAWING (optional, free — Firebase Spark plan)
+      → Create a project at https://console.firebase.google.com
+      → Build → Realtime Database → Create Database (test mode)
+      → Project Settings → Your apps → Web app → copy the config
+      → Paste apiKey / databaseURL / projectId below as FIREBASE_CONFIG
+      → Without this, the Draw Live canvas still works as a local sketchpad
    ============================================================ */
 
 const CONFIG = {
@@ -41,6 +48,14 @@ const CONFIG = {
 
   /* --- OpenSea base URL for Polygon --- */
   OPENSEA_BASE: 'https://opensea.io/assets/matic',
+
+  /* --- Firebase Realtime Database (free tier) — powers the live shared
+         drawing canvas. Leave as-is to keep Draw Live in local-only mode. --- */
+  FIREBASE_CONFIG: {
+    apiKey:      'YOUR_FIREBASE_API_KEY',
+    databaseURL: 'YOUR_FIREBASE_DATABASE_URL',
+    projectId:   'YOUR_FIREBASE_PROJECT_ID',
+  },
 
 };
 

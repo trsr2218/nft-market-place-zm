@@ -22,6 +22,10 @@
 
   <!-- Ethers.js — wallet connection and contract calls -->
   <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js" defer></script>
+
+  <!-- Firebase (optional) — powers the live shared drawing canvas. Free Spark plan, no credit card. -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js" defer></script>
 </head>
 
 <body>
@@ -41,6 +45,7 @@
 
         <nav class="nav" role="navigation" aria-label="Main navigation">
           <a href="#gallery"      class="nav-link">Gallery</a>
+          <a href="#draw"         class="nav-link">Draw Live</a>
           <a href="#mint"         class="nav-link">Mint NFT</a>
           <a href="#learn"        class="nav-link">Learn</a>
           <a href="#how-it-works" class="nav-link">How It Works</a>
@@ -276,6 +281,74 @@
           aria-label="NFT artworks — press Enter or Space on any card to view details"
         ></div>
 
+      </div>
+    </section>
+
+    <!-- ── Draw Live ──────────────────────────────────── -->
+    <section class="section" id="draw" aria-labelledby="draw-title">
+      <div class="container">
+
+        <header class="section-header">
+          <h2 class="section-title" id="draw-title">Draw Live</h2>
+          <p class="section-subtitle">
+            Sketch something right here in the browser — then send it straight into the mint form.
+          </p>
+        </header>
+
+        <div class="draw-panel">
+
+          <div class="draw-toolbar" role="toolbar" aria-label="Drawing tools">
+            <div class="draw-tool-group" role="group" aria-label="Color">
+              <button class="draw-swatch active" type="button" data-color="#f0f0ff" style="--swatch:#f0f0ff" aria-label="White" aria-pressed="true"></button>
+              <button class="draw-swatch" type="button" data-color="#4d8fff" style="--swatch:#4d8fff" aria-label="Blue" aria-pressed="false"></button>
+              <button class="draw-swatch" type="button" data-color="#ff9f43" style="--swatch:#ff9f43" aria-label="Orange" aria-pressed="false"></button>
+              <button class="draw-swatch" type="button" data-color="#ff4d6a" style="--swatch:#ff4d6a" aria-label="Red" aria-pressed="false"></button>
+              <button class="draw-swatch" type="button" data-color="#4dff8f" style="--swatch:#4dff8f" aria-label="Green" aria-pressed="false"></button>
+              <label class="draw-swatch draw-swatch-custom" aria-label="Custom color">
+                <input type="color" id="drawColorPicker" value="#f0f0ff" aria-label="Pick a custom color" />
+              </label>
+            </div>
+
+            <div class="draw-tool-group">
+              <label for="drawBrushSize" class="draw-tool-label">Brush</label>
+              <input type="range" id="drawBrushSize" min="1" max="40" value="6" aria-label="Brush size" />
+            </div>
+
+            <div class="draw-tool-group">
+              <button class="btn btn-secondary draw-btn-sm" type="button" id="drawEraserBtn" aria-pressed="false">
+                ◇ Eraser
+              </button>
+              <button class="btn btn-secondary draw-btn-sm" type="button" id="drawUndoBtn">
+                ↺ Undo
+              </button>
+              <button class="btn btn-secondary draw-btn-sm" type="button" id="drawClearBtn">
+                ✕ Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="draw-canvas-wrap">
+            <canvas id="drawCanvas" width="900" height="560" aria-label="Live drawing canvas — click and drag to draw"></canvas>
+            <div class="draw-live-badge" id="drawLiveBadge">
+              <span class="draw-live-dot" aria-hidden="true"></span>
+              <span id="drawLiveText">Local sketch mode</span>
+            </div>
+          </div>
+
+          <div class="draw-actions">
+            <button class="btn btn-primary" type="button" id="drawUseInMintBtn">
+              <span aria-hidden="true">⊕</span> Use This in Mint Form
+            </button>
+            <button class="btn btn-secondary" type="button" id="drawDownloadBtn">
+              ↓ Download PNG
+            </button>
+            <p class="draw-hint" id="drawHint">
+              Drawing locally on your device. Add a free Firebase config in <code>js/config.js</code>
+              to turn this into a shared canvas everyone can draw on live — see the Setup Guide below.
+            </p>
+          </div>
+
+        </div>
       </div>
     </section>
 
@@ -779,6 +852,40 @@
               </div>
             </details>
 
+            <details class="setup-item">
+              <summary class="setup-item-header">
+                <span class="setup-step-num" aria-label="Step 6">6</span>
+                Turn On Live Shared Drawing (Optional, Free)
+                <span class="setup-check" aria-hidden="true">›</span>
+              </summary>
+              <div class="setup-item-body">
+                <p>
+                  The <strong>Draw Live</strong> section works as a local sketchpad out of the box.
+                  To make it a shared canvas where every visitor's strokes appear for everyone in real
+                  time, connect a free Firebase Realtime Database:
+                </p>
+                <p style="margin-top:0.6rem">
+                  <strong>1.</strong> Go to <strong>console.firebase.google.com</strong> → Add project (free Spark plan, no credit card).<br />
+                  <strong>2.</strong> In your project, open <strong>Build → Realtime Database → Create Database</strong> → start in test mode.<br />
+                  <strong>3.</strong> Open <strong>Project Settings → General → Your apps → Web app (&lt;/&gt;)</strong> and copy the config object.<br />
+                  <strong>4.</strong> Paste the <code>apiKey</code>, <code>databaseURL</code>, and <code>projectId</code> into
+                  <code>js/config.js</code> under <code>FIREBASE_CONFIG</code>.<br />
+                  <strong>5.</strong> In the Realtime Database <strong>Rules</strong> tab, set:
+                </p>
+                <pre style="background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:0.75rem;margin-top:0.5rem;font-family:var(--font-mono);font-size:0.78rem;overflow-x:auto">{
+  "rules": {
+    "draw-canvas": { ".read": true, ".write": true }
+  }
+}</pre>
+                <p style="margin-top:0.6rem">
+                  This is intentionally open so anyone can draw — the same spirit as the canvas itself.
+                  Reload the page and the "Local sketch mode" badge switches to "Live — N drawing now".
+                  Free tier covers 1GB storage and 10GB/month of traffic, which is far more than a small
+                  shared canvas needs.
+                </p>
+              </div>
+            </details>
+
           </div>
         </div>
       </div>
@@ -875,6 +982,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/draw.js"></script>
 
 </body>
 </html>
